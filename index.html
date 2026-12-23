@@ -18,44 +18,15 @@
 
   <main>
 
-    <!-- 필터 버튼 (동작은 2단계에서 추가) -->
+    <!-- 필터 버튼 -->
     <section id="filter" aria-label="동물 종류 필터">
-      <button type="button">전체</button>
-      <button type="button">강아지</button>
-      <button type="button">고양이</button>
+      <button type="button" data-filter="전체" aria-pressed="true">전체</button>
+      <button type="button" data-filter="강아지" aria-pressed="false">강아지</button>
+      <button type="button" data-filter="고양이" aria-pressed="false">고양이</button>
     </section>
 
-    <!-- 동물 카드 목록 (2단계에서 JS 목록으로 대체) -->
-    <section id="animal-list" aria-label="입양 대기 동물">
-
-      <article class="card">
-        <div class="photo">사진 준비 중</div>
-        <h2>초코</h2>
-        <p>종류: 강아지 · 믹스견</p>
-        <p>나이: 2살</p>
-        <p>성격: 온순함, 산책 좋아함</p>
-        <p>건강: 중성화 완료</p>
-      </article>
-
-      <article class="card">
-        <div class="photo">사진 준비 중</div>
-        <h2>치즈</h2>
-        <p>종류: 고양이 · 코숏</p>
-        <p>나이: 8개월</p>
-        <p>성격: 애교 많음, 다른 고양이와 합사 가능</p>
-        <p>건강: 예방접종 완료</p>
-      </article>
-
-      <article class="card">
-        <div class="photo">사진 준비 중</div>
-        <h2>보리</h2>
-        <p>종류: 강아지 · 푸들</p>
-        <p>나이: 5살</p>
-        <p>성격: 나이 있는 반려인에게 추천</p>
-        <p>건강: 예방접종 완료</p>
-      </article>
-
-    </section>
+    <!-- 동물 카드 목록 (아래 script의 animals 목록으로 만들어짐) -->
+    <section id="animal-list" aria-label="입양 대기 동물"></section>
 
     <!-- 입양 절차 -->
     <section id="process">
@@ -78,7 +49,66 @@
   </footer>
 
   <script>
-    // 2단계(기능)에서 작성
+    // ===== 동물 정보: 동물을 추가·수정할 때는 이 목록만 고치세요 =====
+    // type은 "강아지" 또는 "고양이" 중 하나로 적습니다.
+    const animals = [
+      { name: "초코", type: "강아지", breed: "믹스견", age: "2살",
+        personality: "온순함, 산책 좋아함", health: "중성화 완료" },
+      { name: "치즈", type: "고양이", breed: "코숏", age: "8개월",
+        personality: "애교 많음, 다른 고양이와 합사 가능", health: "예방접종 완료" },
+      { name: "보리", type: "강아지", breed: "푸들", age: "5살",
+        personality: "나이 있는 반려인에게 추천", health: "예방접종 완료" }
+    ];
+
+    const listEl = document.getElementById("animal-list");
+    const buttons = document.querySelectorAll("#filter button");
+
+    // 카드 한 장 만들기 (항목마다 한 줄)
+    function createCard(animal) {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.dataset.type = animal.type;
+
+      const photo = document.createElement("div");
+      photo.className = "photo";
+      photo.textContent = "사진 준비 중";
+      card.appendChild(photo);
+
+      const title = document.createElement("h2");
+      title.textContent = animal.name;
+      card.appendChild(title);
+
+      const rows = [
+        "종류: " + animal.type + " · " + animal.breed,
+        "나이: " + animal.age,
+        "성격: " + animal.personality,
+        "건강: " + animal.health
+      ];
+      rows.forEach(function (text) {
+        const line = document.createElement("p");
+        line.textContent = text;
+        card.appendChild(line);
+      });
+      return card;
+    }
+
+    // 선택한 종류의 카드만 보여주기 ("전체"는 모두)
+    function showAnimals(filter) {
+      listEl.replaceChildren();
+      animals
+        .filter(function (a) { return filter === "전체" || a.type === filter; })
+        .forEach(function (a) { listEl.appendChild(createCard(a)); });
+
+      buttons.forEach(function (btn) {
+        btn.setAttribute("aria-pressed", String(btn.dataset.filter === filter));
+      });
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () { showAnimals(btn.dataset.filter); });
+    });
+
+    showAnimals("전체"); // 처음에는 전체
   </script>
 </body>
 </html>
