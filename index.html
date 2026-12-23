@@ -5,7 +5,172 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>다시봄 보호소 입양 안내</title>
   <style>
-    /* 3단계(디자인)에서 작성 */
+    /* ===== 색상: 여기서 한 번에 바꿀 수 있어요 ===== */
+    :root {
+      --bg: #fff6e5;          /* 크림색 배경 */
+      --bg-soft: #ffeccb;     /* 연한 주황 */
+      --card: #ffffff;
+      --text: #4a3426;        /* 진한 갈색 글자 */
+      --text-sub: #7a6250;
+      --accent: #e8802f;      /* 따뜻한 주황 */
+      --accent-dark: #8f4a14; /* 선택 버튼, 항목 이름 */
+      --photo: #d9d9d9;       /* 사진 자리 회색 */
+      --photo-text: #5f5f5f;
+      --radius: 18px;
+      --shadow: 0 4px 14px rgba(120, 72, 24, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+                   "Malgun Gothic", "Noto Sans KR", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      word-break: keep-all;   /* 한글이 단어 중간에서 끊기지 않게 */
+    }
+
+    main, header, footer { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+    /* 상단 */
+    header {
+      text-align: center;
+      padding-top: 36px;
+      padding-bottom: 8px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.9rem; color: var(--accent-dark); }
+    header p { margin: 0; color: var(--text-sub); }
+
+    /* 필터 버튼 */
+    #filter {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 24px 0;
+    }
+    #filter button {
+      font: inherit;
+      font-weight: 700;
+      min-width: 88px;
+      padding: 10px 22px;
+      border: 2px solid var(--accent);
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--accent-dark);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, transform 0.1s;
+    }
+    #filter button:hover { background: #ffdca5; }
+    #filter button:active { transform: scale(0.96); }
+    #filter button[aria-pressed="true"] {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #ffffff;
+    }
+    #filter button:focus-visible,
+    :focus-visible { outline: 3px solid #2f6fd1; outline-offset: 2px; }
+
+    /* 카드 목록: 스마트폰 1열 → 넓으면 여러 열 */
+    #animal-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 600px) {
+      #animal-list { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 900px) {
+      #animal-list { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px 14px 18px;
+    }
+    .photo {
+      aspect-ratio: 4 / 3;          /* 나중에 사진을 넣어도 같은 크기 */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--photo);
+      color: var(--photo-text);
+      border-radius: 12px;
+      font-size: 0.95rem;
+    }
+    .card h2 {
+      margin: 14px 0 8px;
+      font-size: 1.4rem;
+      color: var(--accent-dark);
+    }
+
+    /* 카드 안 항목별 줄: 항목 이름 + 내용 */
+    .row {
+      display: grid;
+      grid-template-columns: 3.4em 1fr;
+      gap: 8px;
+      margin: 0;
+      padding: 7px 0;
+      border-top: 1px dashed #ecd6b5;
+    }
+    .label { font-weight: 700; color: var(--accent-dark); }
+
+    /* 입양 절차, 문의 */
+    #process, footer { margin-top: 40px; }
+    #process h2, footer h2 {
+      margin: 0 0 14px;
+      font-size: 1.4rem;
+      color: var(--accent-dark);
+    }
+
+    #process ol {
+      list-style: none;
+      counter-reset: step;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    #process li {
+      counter-increment: step;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      font-weight: 700;
+    }
+    #process li::before {
+      content: counter(step);
+      flex: none;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--accent-dark);
+      color: #ffffff;
+    }
+    @media (min-width: 900px) {
+      #process ol { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    footer {
+      margin-bottom: 40px;
+      padding: 22px 20px;
+      background: var(--bg-soft);
+      border-radius: var(--radius);
+      max-width: calc(960px - 32px);
+      width: calc(100% - 32px);
+      text-align: center;
+    }
+    footer p { margin: 4px 0; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -79,14 +244,23 @@
       card.appendChild(title);
 
       const rows = [
-        "종류: " + animal.type + " · " + animal.breed,
-        "나이: " + animal.age,
-        "성격: " + animal.personality,
-        "건강: " + animal.health
+        ["종류", animal.type + " · " + animal.breed],
+        ["나이", animal.age],
+        ["성격", animal.personality],
+        ["건강", animal.health]
       ];
-      rows.forEach(function (text) {
+      rows.forEach(function (row) {
         const line = document.createElement("p");
-        line.textContent = text;
+        line.className = "row";
+
+        const label = document.createElement("span");
+        label.className = "label";
+        label.textContent = row[0];
+
+        const value = document.createElement("span");
+        value.textContent = row[1];
+
+        line.append(label, value);
         card.appendChild(line);
       });
       return card;
